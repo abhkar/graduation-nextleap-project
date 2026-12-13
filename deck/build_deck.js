@@ -95,17 +95,21 @@ pres.addSection({ title: "Discovery" });
   src(s, "Code and method: discovery/ in the project repository. Raw data is kept out of the repo.");
 }
 
-// 4 ─ Primary research
+// 4 ─ Evidence status: what we know vs what still needs real customers
 {
   const sv = F.survey, iv = F.interviews;
-  const s = slide(iv.insights.length ? iv.insights[0].headline : "What customers told us", "Discovery");
-  T(s, `Survey: ${sv.n ?? 0} responses   ·   Interviews: ${iv.n}   ${iv.segments.length ? "(" + iv.segments.join(", ") + ")" : ""}`, { x: M, y: 1.4, w: W - 2 * M, h: 0.4, fontSize: 16, color: C.accent2, bold: true });
-  const ins = iv.insights.length ? iv.insights : sv.top_reasons.map(r => ({ headline: r, detail: "" }));
-  ins.slice(0, 4).forEach((it, i) => { const x = M + (i % 2) * 6.15, y = 2.0 + Math.floor(i / 2) * 2.35; card(s, x, y, 5.95, 2.15);
-    dot(s, x + 0.25, y + 0.25, i + 1); T(s, it.headline, { x: x + 0.95, y: y + 0.25, w: 4.8, h: 0.75, bold: true, fontSize: 17 });
-    T(s, it.detail || "", { x: x + 0.95, y: y + 1.0, w: 4.8, h: 1.05, fontSize: 14 }); });
-  if (!ins.length) T(s, "Survey and interview findings go here (research/findings.json).", { x: M, y: 3.5, w: 10, h: 0.5, fontSize: 18, color: C.accent5 });
-  const q = [...iv.quotes, ...sv.quotes][0]; if (q) src(s, `“${q}”`);
+  const s = slide("What we know so far, and what still needs real customers", "Discovery");
+  const status = `Survey: ${sv.n ? sv.n + " responses" : "still collecting (too few to report)"}   ·   Interviews: ${iv.n}   ·   Review engine: ${F.engine.ran ? "run" : "built, run pending"}   ·   Synthetic pre-test: ${F.tests.kind === "synthetic" ? F.tests.n + " AI personas" : "–"}`;
+  T(s, status, { x: M, y: 1.4, w: W - 2 * M, h: 0.4, fontSize: 15, color: C.accent2, bold: true });
+  const rows = [
+    ["H1  The next need recurs inside 90 days for some services only", "Typical gaps: salon ~4 wks, bathroom ~6 wks, pest ~3 mo; AC and deep clean are seasonal. Same-service reminders made sense to every persona.", "Supported (desk + synthetic)"],
+    ["H2  First-timers aren't prompted when the need comes back", "Decomposition step 2. Public reviews under-count it: people who forget rarely post.", "To validate: survey, interviews"],
+    ["H3  Customers don't know what else their home needs", "Synthetic T4 only 2/6: suggestions work only when the reason is shown.", "Weak: to validate"],
+    ["H4  Lapsed customers need a plan that starts today", "Synthetic persona P2 got an overdue plan; fixed in v2.", "Design fix; to validate"]];
+  const head = [["Hypothesis", "Evidence so far", "Status"].map(t => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk1 } } }))];
+  s.addTable(head.concat(rows.map(r => r.map((t, j) => ({ text: t, options: { bold: j === 0, color: j === 2 ? HEX.accent1 : HEX.dk1 } })))),
+    { x: M, y: 1.95, w: W - 2 * M, colW: [4.2, 5.5, 2.43], fontSize: 14, fontFace: "Calibri", border: { type: "solid", pt: 1, color: "B9DBE6" }, fill: { color: "FFFFFF" }, valign: "middle", rowH: [0.45, 1.0, 1.0, 1.0, 1.0] });
+  src(s, "Synthetic = Claude-simulated personas on the real MVP; directional only, not customer evidence. Details: research/synthetic/pretest_results.md");
 }
 
 // 5 ─ Problem & segment
@@ -150,13 +154,15 @@ pres.addSection({ title: "Solution" });
 pres.addSection({ title: "Validation" });
 {
   const t = F.tests;
-  const s = slide(t.n ? `MVP testing: ${t.n} users did real tasks for their own homes` : "MVP testing: moderated sessions on real tasks", "Validation");
+  const s = slide(t.kind === "synthetic" ? "Synthetic pre-test: 6 AI personas exposed 6 defects, all fixed in v2" : t.n ? `MVP testing: ${t.n} users did real tasks for their own homes` : "MVP testing: moderated sessions on real tasks", "Validation");
+  if (t.kind === "synthetic") { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 6.25, w: 4.6, h: 0.45, fill: { color: HEX.accent4 }, line: { color: HEX.accent4 }, rectRadius: 0.1 });
+    T(s, "SYNTHETIC: simulated by Claude, not real users", { x: M, y: 6.25, w: 4.6, h: 0.45, fontSize: 14, bold: true, align: "center", valign: "middle" }); }
   const tasks = [["T1", "Made a plan for their own home"], ["T2", "Explained why item 1 is due"], ["T3", "Added reminders to calendar"], ["T4", "Found a service they didn't know"]];
   tasks.forEach(([k, l], i) => { const y = 1.55 + i * 1.0; card(s, M, y, 6.0, 0.85);
     T(s, t.n ? `${t.task_success[k] ?? 0}/${t.n}` : "–", { x: M + 0.25, y: y + 0.18, w: 1.2, h: 0.5, bold: true, fontSize: 24, color: C.accent1, fontFace: "Cambria" });
     T(s, `${k}: ${l}`, { x: M + 1.5, y: y + 0.24, w: 4.4, h: 0.45, fontSize: 16 }); });
-  T(s, t.n ? `Average intent to book item 1 when reminded: ${t.avg_intent ?? "–"} / 5   ·   Average time: ${t.avg_minutes ?? "–"} min` : "", { x: M, y: 5.65, w: 6.2, h: 0.8, fontSize: 16, bold: true });
-  T(s, "What worked", { x: 7.0, y: 1.55, w: 5.7, h: 0.4, bold: true, fontSize: 18 });
+  T(s, t.n ? `${t.kind === "synthetic" ? "Simulated" : "Average"} intent to book item 1 when reminded: ${t.avg_intent ?? "–"} / 5 (v1)` : "", { x: M, y: 5.65, w: 6.2, h: 0.8, fontSize: 16, bold: true });
+  T(s, "What worked (v1)", { x: 7.0, y: 1.55, w: 5.7, h: 0.4, bold: true, fontSize: 18 });
   T(s, t.what_worked.length ? bullets(t.what_worked.slice(0, 3)) : "–", { x: 7.0, y: 2.0, w: 5.7, h: 1.6, fontSize: 15 });
   T(s, "What broke, and what we changed", { x: 7.0, y: 3.75, w: 5.7, h: 0.4, bold: true, fontSize: 18 });
   T(s, (t.what_broke.length || t.changes_made.length) ? bullets([...t.what_broke.slice(0, 2), ...t.changes_made.slice(0, 2).map(c => "Changed: " + c)]) : "–", { x: 7.0, y: 4.2, w: 5.7, h: 2.4, fontSize: 15 });

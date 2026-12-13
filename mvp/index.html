@@ -47,7 +47,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .when{font-weight:600;white-space:nowrap;text-align:right;font-size:15px}
 .when small{display:block;font-weight:400;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{background:var(--pinkSoft);border-radius:999px;padding:6px 12px;font-size:14px}
+.chip{background:var(--pinkSoft);border-radius:12px;padding:8px 12px;font-size:14px}
+.chips{flex-direction:column;align-items:flex-start}
 .status{min-height:22px;margin-top:10px;font-size:14px;color:var(--blue)}
 details{margin-top:24px}
 summary{cursor:pointer;font:700 18px "Space Grotesk",sans-serif}
@@ -83,6 +84,7 @@ summary{cursor:pointer;font:700 18px "Space Grotesk",sans-serif}
       <select id="who"><option value="single">Just me</option><option value="couple">Couple</option><option value="kids" selected>Family with kids</option><option value="elderly">Family with elderly parents</option></select>
       <label class="check"><input type="checkbox" id="pets"> Pets at home</label>
       <label class="check"><input type="checkbox" id="purifier" checked> RO water purifier</label>
+      <label class="check"><input type="checkbox" id="geyser" checked> Electric geyser</label>
       <label for="extra">Anything else? (optional)</label>
       <textarea id="extra" rows="2" placeholder="e.g. wedding in the family in February, kitchen is very oily"></textarea>
       <div class="actions">
@@ -152,6 +154,7 @@ const SERVICES = {
 };
 const CITIES = ["Delhi NCR","Mumbai","Bengaluru","Hyderabad","Chennai","Pune","Kolkata","Other"];
 const HUMID = ["Mumbai","Chennai","Kolkata"];
+const NO_WINTER = ["Mumbai","Chennai"];
 $("first").innerHTML = Object.entries(SERVICES).map(([k,s]) => `<option value="${k}">${s.name}</option>`).join("");
 $("first").value = "salonW";
 $("city").innerHTML = CITIES.map(c => `<option>${c}</option>`).join("");
@@ -164,36 +167,57 @@ $("date").value = iso(start0);
 function readForm(){
   return {first:$("first").value, firstName:SERVICES[$("first").value].name, date:$("date").value || iso(today),
     city:$("city").value, home:$("home").value, ac:Math.max(0, +$("ac").value || 0), who:$("who").value,
-    pets:$("pets").checked, purifier:$("purifier").checked, extra:$("extra").value.trim().slice(0,300)};
+    pets:$("pets").checked, purifier:$("purifier").checked, geyser:$("geyser").checked, extra:$("extra").value.trim().slice(0,300)};
 }
 const parseDate = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const fmt = d => d.toLocaleDateString(undefined,{day:"numeric",month:"short"});
 
-// Rule plan: typical cadences + season + household. Used offline and as Claude's starting point.
+// Rule plan (v2): typical cadences + season + household. Used offline and as Claude's starting point.
+// v2 fixes from the synthetic pre-test: no overdue items, lapsed customers plan from today,
+// geyser only if they have one and winter is real, reasons match the actual trigger, visible "why" for suggestions.
 function rulePlan(h){
-  const start = parseDate(h.date), items = [], add = (k, day, why) => items.push({service:SERVICES[k].name, day, why});
-  add(h.first, SERVICES[h.first].every, `Same service, typical gap of about ${SERVICES[h.first].every} days.`);
-  const dayOf = (m, d) => { let t = new Date(start.getFullYear(), m, d); if (t < start) t = new Date(start.getFullYear()+1, m, d); return Math.round((t-start)/864e5); };
-  if (h.ac > 0 && h.first !== "ac") add("ac", Math.min(dayOf(2,10), 120), `${h.ac} AC unit${h.ac>1?"s":""}: service before summer starts, when slots are easy to get.`);
-  const mo = start.getMonth();
-  if ((mo >= 9 || mo <= 0) && h.first !== "geyser") add("geyser", 10, "Winter: geysers run daily now; a check prevents a cold-water morning.");
-  if ((h.pets || h.who === "kids" || HUMID.includes(h.city)) && h.first !== "pest") add("pest", 30, h.pets ? "Pets and food bowls attract ants and roaches; quarterly treatment keeps it down." : "Kids and a busy kitchen: a quarterly treatment stops roaches before they spread.");
-  if (h.purifier && h.first !== "purifier") add("purifier", 45, "RO filters lose effect in about 4 months; a service keeps water tasting right.");
-  if (h.first !== "deep" && h.first !== "bath") add("bath", 40, h.home === "1 BHK" ? "Small home, quick job: monthly-ish bathroom clean keeps hard-water stains off." : "Hard-water stains build up in about six weeks.");
-  if (h.who === "elderly" && h.first !== "elec") add("elec", 60, "A safety check of switches, geysers and taps matters more with elderly parents.");
+  const first = parseDate(h.date), since = Math.max(0, Math.round((today-first)/864e5));
+  const lapsed = since > 45, base = lapsed ? new Date(today) : first, minDay = lapsed ? 3 : since + 3;
+  const items = [], used = new Set();
+  const add = (k, day, why, tip = "") => { if (used.has(k)) return; used.add(k); items.push({service:SERVICES[k].name, day:Math.max(minDay, Math.round(day)), why, tip}); };
+  const dayOf = (m, d) => { let t = new Date(base.getFullYear(), m, d); if (t < base) t = new Date(base.getFullYear()+1, m, d); return Math.round((t-base)/864e5); };
+  const s0 = SERVICES[h.first], petTip = h.pets ? "Ask for a pet-safe gel treatment." : "";
+  if (h.first === "ac") add("ac", dayOf(2,10), "Next AC service before summer: slots fill fast from March.");
+  else add(h.first, lapsed ? 7 : s0.every, lapsed ? `It's been ${since} days since your ${s0.name.toLowerCase()}; at a typical gap of ${s0.every} days it's due.` : `Same service, typical gap of about ${s0.every} days.`, h.first === "pest" ? petTip : "");
+  if (h.ac > 0) add("ac", Math.min(dayOf(2,10), 120), `${h.ac} AC unit${h.ac>1?"s":""}: service before summer starts, when slots are easy to get.`);
+  const mo = base.getMonth();
+  if (h.geyser && (mo >= 10 || mo <= 1) && !NO_WINTER.includes(h.city)) add("geyser", minDay + 7, `${h.city} winter: the geyser runs daily now; a check avoids a cold-water morning.`);
+  const pestWhy = h.pets ? "Pets and food bowls attract ants and roaches; quarterly treatment keeps them down."
+    : h.who === "kids" ? "Kids and a busy kitchen: a quarterly treatment stops roaches before they spread."
+    : HUMID.includes(h.city) ? `Humid ${h.city} weather breeds roaches fast; treat every quarter.` : "";
+  if (pestWhy) add("pest", 30, pestWhy, petTip);
+  if (h.purifier) add("purifier", 45, "RO filters lose effect in about 4 months; a service keeps water tasting right.");
+  if (/wedding|reception|guests|party|festival|diwali|holi|puja/i.test(h.extra)) { const j = items.findIndex(i => i.service === SERVICES.deep.name); if (j >= 0) items.splice(j, 1); used.delete("deep"); }
+  if (/wedding|reception|guests|party|festival|diwali|holi|puja/i.test(h.extra)) add("deep", 45, "You mentioned an event: book a deep clean about two weeks before it.", "Pick the date once your event date is fixed.");
+  if (h.who === "elderly") add("elec", 60, "A safety check of switches, geysers and taps matters more with elderly parents.");
+  add("bath", 40, h.home === "1 BHK" ? "Small home, quick job: a bathroom clean every 6 weeks keeps stains off." : "Hard-water stains build up in about six weeks.");
   items.sort((a,b) => a.day-b.day);
-  const inWin = items.filter(i => i.day <= 90).slice(0,4);
-  const unaware = Object.entries(SERVICES).filter(([k,s]) => !items.some(i => i.service===s.name) && k!==h.first)
-    .filter(([k]) => ["sofa","kitchen","spa","elec","deep"].includes(k)).slice(0,3)
-    .map(([k,s]) => ({service:s.name, why:`Typically every ${Math.round(s.every/30)} months.`}));
-  return {headline:`${inWin.length} things your home needs before day 90`, items:inWin, unaware, by:"Quick plan from typical service gaps"};
+  let shown = items.filter(i => i.day <= 90).slice(0,4); if (!shown.length) shown = items.slice(0,2);
+  const pool = [
+    (h.who === "kids" || h.pets) && ["sofa", "Kids and pets mean stains; sofa and carpet cleaning about twice a year."],
+    h.who === "elderly" && ["elec", "A yearly safety check of wiring, switches and geysers."],
+    /3 BHK|4\+/.test(h.home) && ["deep", "Bigger homes need a full deep clean about twice a year."],
+    ["kitchen", "Grease builds up fast in Indian kitchens; a deep kitchen clean every 2-3 months."],
+    (h.who === "couple" || h.who === "single") && ["spa", "Massage at home is booked like any other service."],
+    ["sofa", "Sofas hold dust and stains; a professional clean about twice a year."],
+    ["elec", "Loose switches and dripping taps fixed in one visit."]
+  ].filter(Boolean).filter(([k]) => !shown.some(i => i.service === SERVICES[k].name) && k !== h.first);
+  const seen = new Set(), unaware = pool.filter(([k]) => !seen.has(k) && seen.add(k)).slice(0,3).map(([k,w]) => ({service:SERVICES[k].name, why:w}));
+  const n = shown.length;
+  return {headline:`${n} thing${n===1?"":"s"} your home needs ${lapsed ? "now" : "before day 90"}`, items:shown, unaware, base:iso(base),
+    by: lapsed ? `Quick plan starting today: your last booking was ${since} days ago` : "Quick plan from typical service gaps"};
 }
 
 let plan = null, planInput = null;
 function render(p, h){
   plan = p; planInput = h;
-  const start = parseDate(h.date);
+  const start = parseDate(p.base || h.date);
   $("headline").textContent = p.headline;
   $("src").textContent = p.by;
   $("items").innerHTML = "";
@@ -210,7 +234,7 @@ function render(p, h){
     $("items").append(row);
   });
   $("unaware").innerHTML = "";
-  p.unaware.forEach(u => { const c = document.createElement("span"); c.className = "chip"; c.textContent = u.service; c.title = u.why; $("unaware").append(c); });
+  p.unaware.forEach(u => { const c = document.createElement("span"); c.className = "chip"; const b = document.createElement("b"); b.textContent = u.service; c.append(b, document.createTextNode(u.why ? ": " + u.why : "")); $("unaware").append(c); });
   $("icsStatus").textContent = ""; $("icsText").hidden = true;
   draw();
 }
@@ -220,12 +244,12 @@ function draw(){
   if (!plan) return;
   const W = fig.clientWidth, H = fig.clientHeight, L = 24, R = 24, y = H*0.55;
   const x = d => L + (W-L-R) * Math.min(d,100)/100;
-  const start = parseDate(planInput.date);
+  const start = parseDate(plan.base || planInput.date);
   const nowD = Math.round((today-start)/864e5);
   let s = `<rect x="${x(0)}" y="${y-10}" width="${x(90)-x(0)}" height="20" rx="10" fill="var(--pinkSoft)"/>`;
   s += `<line x1="${x(0)}" x2="${x(100)}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="2"/>`;
   const step = W < 520 ? 30 : 15;
-  for (let d = 0; d <= 90; d += step) s += `<line x1="${x(d)}" x2="${x(d)}" y1="${y+12}" y2="${y+18}" stroke="var(--muted)"/><text x="${x(d)}" y="${y+36}" text-anchor="middle" font-size="13" fill="var(--muted)">${d===0?"Booked":fmt(addDays(start,d))}</text>`;
+  for (let d = 0; d <= 90; d += step) s += `<line x1="${x(d)}" x2="${x(d)}" y1="${y+12}" y2="${y+18}" stroke="var(--muted)"/><text x="${x(d)}" y="${y+36}" text-anchor="middle" font-size="13" fill="var(--muted)">${d===0?(plan.base===planInput.date?"Booked":"Today"):fmt(addDays(start,d))}</text>`;
   s += `<line x1="${x(90)}" x2="${x(90)}" y1="${y-46}" y2="${y+20}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${x(90)-6}" y="${y-52}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">Day 90: repeat window ends</text>`;
   if (nowD >= 0 && nowD <= 100) s += `<circle cx="${x(nowD)}" cy="${y}" r="5" fill="var(--blue)"/><text x="${x(nowD)}" y="${y-18}" text-anchor="${nowD<10?"start":"middle"}" font-size="13" fill="var(--blue)">Today</text>`;
   let prevX = -99, lift = 0;
@@ -251,7 +275,7 @@ $("form").addEventListener("submit", async e => {
   $("ai").disabled = true; $("status").textContent = "Thinking about your home...";
   const prompt = `You help an Indian household plan at-home services (salon, cleaning, appliance care, pest control, repairs) after their FIRST booking on a home-services app, so the right next service happens at the right time.
 Household (JSON): ${JSON.stringify(h)}
-Today: ${iso(today)}. Day 0 = the date of their first booking (${h.date}).
+Today: ${iso(today)}. Day 0 = ${draft.base}${draft.base === h.date ? " (their first booking)" : " (today; their last booking was long ago)"}. Nothing may be due before day ${Math.max(3, Math.round((today-parseDate(draft.base))/864e5)+3)}.
 A rule-based draft (typical service gaps; improve it, don't just copy it): ${JSON.stringify(draft.items)}
 Allowed services: ${Object.values(SERVICES).map(s=>s.name).join("; ")}.
 Rules: pick 3-4 items due between day 7 and day 110, most useful first by date; ground each "why" in THIS household's details, season and city (max 22 words, plain English, no hype); add a practical "tip" (max 12 words) for getting ready; never mention prices, discounts, offers or coupons; use realistic typical gaps; if "extra" mentions an event, plan around it. Also list 2-3 "unaware" services this home likely needs but people often don't know an app offers, each with a short why (max 12 words).
@@ -260,11 +284,11 @@ Reply with only JSON: {"headline": string (max 9 words), "items":[{"service":str
     const r = await sample.json(prompt, {modelTier:"default"});
     const names = Object.values(SERVICES).map(s=>s.name);
     const items = (Array.isArray(r?.items) ? r.items : []).filter(i => names.includes(i.service) && Number.isFinite(+i.day))
-      .map(i => ({service:i.service, day:Math.max(1, Math.min(120, Math.round(+i.day))), why:clean(i.why,180), tip:clean(i.tip,90)}))
+      .map(i => ({service:i.service, day:Math.max(Math.max(3, Math.round((today-parseDate(draft.base))/864e5)+3), Math.min(120, Math.round(+i.day))), why:clean(i.why,180), tip:clean(i.tip,90)}))
       .sort((a,b)=>a.day-b.day).slice(0,4);
     if (!items.length) throw {code:"empty"};
     const unaware = (Array.isArray(r.unaware) ? r.unaware : []).slice(0,3).map(u => ({service:clean(u.service,40), why:clean(u.why,100)})).filter(u => u.service);
-    render({headline:clean(r.headline,70) || draft.headline, items, unaware: unaware.length ? unaware : draft.unaware, by:"Personalised by Claude from your answers"}, h);
+    render({headline:clean(r.headline,70) || draft.headline, items, unaware: unaware.length ? unaware : draft.unaware, by:"Personalised by Claude from your answers", base:draft.base}, h);
     $("status").textContent = "Your plan is ready.";
   } catch (err) {
     render(draft, h);
@@ -274,7 +298,7 @@ Reply with only JSON: {"headline": string (max 9 words), "items":[{"service":str
 
 // Calendar reminders (.ics), alarm 2 days before each due date
 function ics(){
-  const start = parseDate(planInput.date), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g,"");
+  const start = parseDate(plan.base || planInput.date), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g,"");
   const esc = t => String(t).replace(/[\\;,]/g, m => "\\"+m).replace(/\n/g,"\\n");
   const d8 = d => iso(d).replace(/-/g,"");
   const ev = plan.items.map((it,i) => { const due = addDays(start,it.day);
@@ -287,7 +311,7 @@ $("ics").onclick = async () => {
   if (!plan) return;
   const downloads = await dlPromise, text = ics();
   const showText = msg => { $("icsStatus").textContent = msg; $("icsText").hidden = false;
-    $("icsText").textContent = plan.items.map(it => `${fmt(addDays(parseDate(planInput.date), it.day))}: ${it.service}`).join("  ·  "); };
+    $("icsText").textContent = plan.items.map(it => `${fmt(addDays(parseDate(plan.base || planInput.date), it.day))}: ${it.service}`).join("  ·  "); };
   if (!downloads) return showText("Downloads aren't available here. Add these dates to your calendar:");
   try { await downloads.save({filename:"home-care-reminders.ics", data:text}); $("icsStatus").textContent = "Saved. Open the file to add the reminders to your calendar."; }
   catch (e) { showText(e && e.code === "not_granted" ? "Download declined. Here are the dates instead:" : "Couldn't save the file. Here are the dates instead:"); }

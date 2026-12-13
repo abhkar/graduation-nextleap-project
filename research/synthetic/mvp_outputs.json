@@ -1,0 +1,169 @@
+[
+ {
+  "id": "P1",
+  "headline": "4 things your home needs before day 90",
+  "items": [
+   {
+    "service": "Geyser check",
+    "why": "Winter: geysers run daily now; a check prevents a cold-water morning.",
+    "when": "Dec 18 in 5 days"
+   },
+   {
+    "service": "Salon at home (women)",
+    "why": "Same service, typical gap of about 28 days.",
+    "when": "Jan 5 in 23 days"
+   },
+   {
+    "service": "Cockroach & ant pest control",
+    "why": "Kids and a busy kitchen: a quarterly treatment stops roaches before they spread.",
+    "when": "Jan 7 in 25 days"
+   },
+   {
+    "service": "Bathroom cleaning",
+    "why": "Hard-water stains build up in about six weeks.",
+    "when": "Jan 17 in 35 days"
+   }
+  ],
+  "unaware": [
+   "Full home deep cleaning",
+   "Kitchen cleaning",
+   "Sofa & carpet cleaning"
+  ],
+  "ics": "Downloads aren't available here. Add these dates to your calendar:"
+ },
+ {
+  "id": "P2",
+  "headline": "1 things your home needs before day 90",
+  "items": [
+   {
+    "service": "Bathroom cleaning",
+    "why": "Hard-water stains build up in about six weeks.",
+    "when": "Jul 6 due now"
+   }
+  ],
+  "unaware": [
+   "Full home deep cleaning",
+   "Kitchen cleaning",
+   "Sofa & carpet cleaning"
+  ],
+  "ics": "Downloads aren't available here. Add these dates to your calendar:"
+ },
+ {
+  "id": "P3",
+  "headline": "4 things your home needs before day 90",
+  "items": [
+   {
+    "service": "Geyser check",
+    "why": "Winter: geysers run daily now; a check prevents a cold-water morning.",
+    "when": "Dec 13 today"
+   },
+   {
+    "service": "Bathroom cleaning",
+    "why": "Same service, typical gap of about 45 days.",
+    "when": "Jan 17 in 35 days"
+   },
+   {
+    "service": "RO purifier service",
+    "why": "RO filters lose effect in about 4 months; a service keeps water tasting right.",
+    "when": "Jan 17 in 35 days"
+   },
+   {
+    "service": "Electrician / plumber check",
+    "why": "A safety check of switches, geysers and taps matters more with elderly parents.",
+    "when": "Feb 1 in 50 days"
+   }
+  ],
+  "unaware": [
+   "Full home deep cleaning",
+   "Kitchen cleaning",
+   "Sofa & carpet cleaning"
+  ],
+  "ics": "Downloads aren't available here. Add these dates to your calendar:"
+ },
+ {
+  "id": "P4",
+  "headline": "4 things your home needs before day 90",
+  "items": [
+   {
+    "service": "Geyser check",
+    "why": "Winter: geysers run daily now; a check prevents a cold-water morning.",
+    "when": "Dec 21 in 8 days"
+   },
+   {
+    "service": "Haircut at home (men)",
+    "why": "Same service, typical gap of about 28 days.",
+    "when": "Jan 8 in 26 days"
+   },
+   {
+    "service": "Bathroom cleaning",
+    "why": "Small home, quick job: monthly-ish bathroom clean keeps hard-water stains off.",
+    "when": "Jan 20 in 38 days"
+   },
+   {
+    "service": "AC service",
+    "why": "1 AC unit: service before summer starts, when slots are easy to get.",
+    "when": "Mar 10 in 87 days"
+   }
+  ],
+  "unaware": [
+   "Full home deep cleaning",
+   "Kitchen cleaning",
+   "Sofa & carpet cleaning"
+  ],
+  "ics": "Downloads aren't available here. Add these dates to your calendar:"
+ },
+ {
+  "id": "P5",
+  "headline": "4 things your home needs before day 90",
+  "items": [
+   {
+    "service": "Geyser check",
+    "why": "Winter: geysers run daily now; a check prevents a cold-water morning.",
+    "when": "Dec 16 in 3 days"
+   },
+   {
+    "service": "Bathroom cleaning",
+    "why": "Hard-water stains build up in about six weeks.",
+    "when": "Jan 15 in 33 days"
+   },
+   {
+    "service": "RO purifier service",
+    "why": "RO filters lose effect in about 4 months; a service keeps water tasting right.",
+    "when": "Jan 20 in 38 days"
+   },
+   {
+    "service": "Cockroach & ant pest control",
+    "why": "Same service, typical gap of about 90 days.",
+    "when": "Mar 6 in 83 days"
+   }
+  ],
+  "unaware": [
+   "Full home deep cleaning",
+   "Kitchen cleaning",
+   "Sofa & carpet cleaning"
+  ],
+  "ics": "Downloads aren't available here. Add these dates to your calendar:"
+ },
+ {
+  "id": "P6",
+  "headline": "2 things your home needs before day 90",
+  "items": [
+   {
+    "service": "Geyser check",
+    "why": "Winter: geysers run daily now; a check prevents a cold-water morning.",
+    "when": "Dec 9 due now"
+   },
+   {
+    "service": "Cockroach & ant pest control",
+    "why": "Kids and a busy kitchen: a quarterly treatment stops roaches before they spread.",
+    "when": "Dec 29 in 16 days"
+   }
+  ],
+  "unaware": [
+   "Kitchen cleaning",
+   "Sofa & carpet cleaning",
+   "Massage at home"
+  ],
+  "ics": "Downloads aren't available here. Add these dates to your calendar:"
+ }
+]

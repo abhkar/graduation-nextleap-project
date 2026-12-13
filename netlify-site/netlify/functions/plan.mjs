@@ -30,12 +30,12 @@ export default async (req) => {
   try { body = await req.json(); } catch { return Response.json({ error: "bad_json" }, { status: 400 }); }
   const h = body.household || {};
   const household = { firstService: str(h.firstName, 40), firstDate: str(h.date, 10), city: str(h.city, 20), home: str(h.home, 20),
-    acUnits: Math.min(10, Math.max(0, +h.ac || 0)), livesThere: str(h.who, 20), pets: !!h.pets, roPurifier: !!h.purifier, extra: str(h.extra, 300) };
+    acUnits: Math.min(10, Math.max(0, +h.ac || 0)), livesThere: str(h.who, 20), pets: !!h.pets, roPurifier: !!h.purifier, electricGeyser: !!h.geyser, extra: str(h.extra, 300) };
   const draft = Array.isArray(body.draft) ? body.draft.slice(0, 6).map(d => ({ service: str(d.service, 40), day: +d.day || 0 })) : [];
 
   const prompt = `You help an Indian household plan at-home services (salon, cleaning, appliance care, pest control, repairs) after their FIRST booking on a home-services app, so the right next service happens at the right time.
 Household: ${JSON.stringify(household)}
-Today: ${str(body.today, 10)}. Day 0 = the date of their first booking.
+Today: ${str(body.today, 10)}. Day 0 = ${str(body.base, 10)} (their first booking, or today if that booking was long ago). Nothing may be due in the past.
 A rule-based draft (typical service gaps; improve it, don't just copy it): ${JSON.stringify(draft)}
 Rules: pick 3-4 items due between day 7 and day 110, most useful first by date; ground each "why" in THIS household's details, season and city (max 22 words, plain English, no hype); add a practical "tip" (max 12 words) for getting ready; never mention prices, discounts, offers or coupons; use realistic typical gaps; if "extra" mentions an event, plan around it. Also list 2-3 "unaware" services this home likely needs but people often don't know an app offers, each with a short why (max 12 words). Headline max 9 words.`;
 

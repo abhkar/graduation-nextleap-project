@@ -1,0 +1,95 @@
+[
+ {
+  "id": "P1",
+  "headline": "4 things your home needs before day 90",
+  "by": "Quick plan from typical service gaps",
+  "items": [
+   "Geyser check | Dec 23 in 10 days | Bengaluru winter: the geyser runs daily now; a check avoids a cold-water morning.",
+   "Salon at home (women) | Jan 5 in 23 days | Same service, typical gap of about 28 days.",
+   "Cockroach & ant pest control | Jan 7 in 25 days | Kids and a busy kitchen: a quarterly treatment stops roaches before they spread.",
+   "Bathroom cleaning | Jan 17 in 35 days | Hard-water stains build up in about six weeks."
+  ],
+  "unaware": [
+   "Sofa & carpet cleaning: Kids and pets mean stains; sofa and carpet cleaning about twice a year.",
+   "Kitchen cleaning: Grease builds up fast in Indian kitchens; a deep kitchen clean every 2-3 months.",
+   "Electrician / plumber check: Loose switches and dripping taps fixed in one visit."
+  ]
+ },
+ {
+  "id": "P2",
+  "headline": "3 things your home needs now",
+  "by": "Quick plan starting today: your last booking was 200 days ago",
+  "items": [
+   "Geyser check | Dec 23 in 10 days | Delhi NCR winter: the geyser runs daily now; a check avoids a cold-water morning.",
+   "Bathroom cleaning | Jan 22 in 40 days | Hard-water stains build up in about six weeks.",
+   "AC service | Mar 10 in 87 days | Next AC service before summer: slots fill fast from March."
+  ],
+  "unaware": [
+   "Kitchen cleaning: Grease builds up fast in Indian kitchens; a deep kitchen clean every 2-3 months.",
+   "Massage at home: Massage at home is booked like any other service.",
+   "Sofa & carpet cleaning: Sofas hold dust and stains; a professional clean about twice a year."
+  ]
+ },
+ {
+  "id": "P3",
+  "headline": "4 things your home needs before day 90",
+  "by": "Quick plan from typical service gaps",
+  "items": [
+   "Geyser check | Dec 23 in 10 days | Pune winter: the geyser runs daily now; a check avoids a cold-water morning.",
+   "Bathroom cleaning | Jan 17 in 35 days | Same service, typical gap of about 45 days.",
+   "RO purifier service | Jan 17 in 35 days | RO filters lose effect in about 4 months; a service keeps water tasting right.",
+   "Electrician / plumber check | Feb 1 in 50 days | A safety check of switches, geysers and taps matters more with elderly parents."
+  ],
+  "unaware": [
+   "Full home deep cleaning: Bigger homes need a full deep clean about twice a year.",
+   "Kitchen cleaning: Grease builds up fast in Indian kitchens; a deep kitchen clean every 2-3 months.",
+   "Sofa & carpet cleaning: Sofas hold dust and stains; a professional clean about twice a year."
+  ]
+ },
+ {
+  "id": "P4",
+  "headline": "4 things your home needs before day 90",
+  "by": "Quick plan from typical service gaps",
+  "items": [
+   "Geyser check | Dec 23 in 10 days | Hyderabad winter: the geyser runs daily now; a check avoids a cold-water morning.",
+   "Haircut at home (men) | Jan 8 in 26 days | Same service, typical gap of about 28 days.",
+   "Bathroom cleaning | Jan 20 in 38 days | Small home, quick job: a bathroom clean every 6 weeks keeps stains off.",
+   "AC service | Mar 10 in 87 days | 1 AC unit: service before summer starts, when slots are easy to get."
+  ],
+  "unaware": [
+   "Kitchen cleaning: Grease builds up fast in Indian kitchens; a deep kitchen clean every 2-3 months.",
+   "Massage at home: Massage at home is booked like any other service.",
+   "Sofa & carpet cleaning: Sofas hold dust and stains; a professional clean about twice a year."
+  ]
+ },
+ {
+  "id": "P5",
+  "headline": "3 things your home needs before day 90",
+  "by": "Quick plan from typical service gaps",
+  "items": [
+   "Bathroom cleaning | Jan 15 in 33 days | Hard-water stains build up in about six weeks.",
+   "RO purifier service | Jan 20 in 38 days | RO filters lose effect in about 4 months; a service keeps water tasting right.",
+   "Cockroach & ant pest control | Mar 6 in 83 days | Same service, typical gap of about 90 days. Tip: Ask for a pet-safe gel treatment."
+  ],
+  "unaware": [
+   "Sofa & carpet cleaning: Kids and pets mean stains; sofa and carpet cleaning about twice a year.",
+   "Full home deep cleaning: Bigger homes need a full deep clean about twice a year.",
+   "Kitchen cleaning: Grease builds up fast in Indian kitchens; a deep kitchen clean every 2-3 months."
+  ]
+ },
+ {
+  "id": "P6",
+  "headline": "3 things your home needs before day 90",
+  "by": "Quick plan from typical service gaps",
+  "items": [
+   "Cockroach & ant pest control | Dec 29 in 16 days | Humid Mumbai weather breeds roaches fast; treat every quarter.",
+   "Bathroom cleaning | Jan 8 in 26 days | Small home, quick job: a bathroom clean every 6 weeks keeps stains off.",
+   "Full home deep cleaning | Jan 13 in 31 days | You mentioned an event: book a deep clean about two weeks before it. Tip: Pick the date once your event date is fixed."
+  ],
+  "unaware": [
+   "Kitchen cleaning: Grease builds up fast in Indian kitchens; a deep kitchen clean every 2-3 months.",
+   "Massage at home: Massage at home is booked like any other service.",
+   "Sofa & carpet cleaning: Sofas hold dust and stains; a professional clean about twice a year."
+  ]
+ }
+]
