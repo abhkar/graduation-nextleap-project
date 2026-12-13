@@ -1,6 +1,6 @@
 # AI Evidence Log – NL_UrbanCompany
 
-How AI was used at each step, what it was checked against, and where its output was rejected or corrected. Sections marked **[to fill]** are completed from real data in `research/findings.json` and `research/discovery/`.
+How AI was used at each step, what it was checked against, and where its output was rejected or corrected. Items marked **Pending** were not completed before the submission deadline; the reason is stated beside each.
 
 ## 1. Sources used
 
@@ -9,10 +9,10 @@ How AI was used at each step, what it was checked against, and where its output 
 | UC Q4 FY26 shareholder letter | 83% of FY26 NTV from retained users (72% in FY22); 8.4M annual transacting users | Metric context (slide 2) | [PDF](https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Shareholders'_Letter_and_Results_Q4_FY26.pdf) |
 | UC Q4 FY26 earnings call transcript | +24% users YoY; ~75% of the earliest cohort returned within two years | Metric context (slide 2) | [PDF](https://uc-investor-reports.s3.amazonaws.com/Urban_Company_Earnings_Call_Transcript_Q4_FY26.pdf) |
 | UC annual report FY26 | Same 83% figure, described as repeat users | Cross-check of the letter | [PDF](https://nsearchives.nseindia.com/annual_reports/AR_29354_URBANCO_2025_2026_A_11537015_05062026193647.pdf) |
-| Google Play, App Store, Reddit, Trustpilot | Public reviews and posts | AI discovery engine (`discovery/`) | **[to fill: counts per source after the run]** |
+| Google Play, App Store, Reddit, Trustpilot | Public reviews and posts | AI discovery engine (`discovery/`) | **Pending:** the engine is built and unit-tested on offline data. The live run needs access to the review sites, which the build environment blocked, so no real counts exist yet. |
 | Synthetic pre-test (6 Claude-simulated personas) | Task success and defects on the real MVP; **simulated, not customer evidence** | MVP iteration v1 → v2 (slide 8) | `research/synthetic/` |
-| Survey (Google Form) | Screener + reasons for rebooking or not | Primary research | **[to fill: n]** |
-| Interviews + moderated MVP tests | Past behaviour; task success on the MVP | Problem validation, MVP testing | **[to fill: n]** |
+| Survey (Google Form) | Screener + reasons for rebooking or not | Primary research | **Pending:** 0 real responses at submission. The form is built; the analysis script (`research/analyze_survey.py`) is tested only on a labelled synthetic file, which is not used as evidence. |
+| Interviews + moderated MVP tests | Past behaviour; task success on the MVP | Problem validation, MVP testing | **Pending:** 0 real interviews and moderated tests completed at submission. The interview guide and test script are ready (`research/interview_and_test_script.md`). |
 
 ## 2. Where AI was used
 
@@ -31,11 +31,11 @@ Workflow: `python -m discovery golden` → hand-label `research/discovery/golden
 
 | Measure | Value |
 |---|---|
-| Items labelled | **[to fill]** |
-| Primary-theme agreement, Claude vs human | **[to fill]** |
-| Cohen's kappa, Claude vs human | **[to fill]** |
-| Primary-theme agreement, keyword baseline vs human | **[to fill]** |
-| Rebook-signal agreement, Claude vs human | **[to fill]** |
+| Items labelled | **Pending:** golden set not labelled (needs the live engine run first) |
+| Primary-theme agreement, Claude vs human | **Pending:** golden set not labelled (needs the live engine run first) |
+| Cohen's kappa, Claude vs human | **Pending:** golden set not labelled (needs the live engine run first) |
+| Primary-theme agreement, keyword baseline vs human | **Pending:** golden set not labelled (needs the live engine run first) |
+| Rebook-signal agreement, Claude vs human | **Pending:** golden set not labelled (needs the live engine run first) |
 
 ## 4. Cases where AI output was rejected or corrected
 
@@ -45,7 +45,7 @@ Workflow: `python -m discovery golden` → hand-label `research/discovery/golden
 4. **AI-written planner logic gave wrong or irrelevant advice.** In the synthetic pre-test, the planner logic (drafted with AI) put a geyser check first even in Chennai and Mumbai, told a couple without kids "Kids and a busy kitchen", and gave a lapsed customer a plan that was already overdue. *Decision:* rejected. Fixed in v2 (geyser question, trigger-matched reasons, plans start today for lapsed users, nothing overdue), and all 6 persona plans re-checked (`research/synthetic/mvp_outputs_v2.json`).
 5. **Synthetic results not allowed to stand in for customers.** Simulated personas were judged by the same AI that helped build the product. *Decision:* v2 was not re-scored for intent; synthetic results are labelled on slides 4 and 8 and kept separate from survey and interview evidence.
 6. **AI-generated survey data rejected as evidence.** A 50-row mock response workbook (and a mock research pack) were offered to fill the survey section. Both are marked as fictional by their own authors. Running `research/analyze_survey.py` on the workbook also found 13 self-contradictory answers (e.g. non-returners giving "no further need" as their reason while reporting a need), a sign of random generation. *Decision:* kept in `research/synthetic/survey/` only to test the analysis script; no figure from it is used as evidence. The survey section waits for real form responses.
-7. **[to fill from `golden_disagreements.md`]** Golden-set items where the human label overruled Claude, with the reason.
+7. **Pending: golden-set disagreements.** Cases where a human label overruled Claude will be listed here after the live run; none exist yet, so none are claimed.
 
 ## 5. Privacy
 
