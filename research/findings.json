@@ -35,7 +35,14 @@
     "rebooked_within_90d": null,
     "did_not_rebook": null,
     "top_reasons": [],
-    "quotes": []
+    "quotes": [],
+    "synthetic_dry_run": {
+      "label": "SYNTHETIC: 50 generated records supplied as practice data; not customers",
+      "source": "research/synthetic/survey/synthetic_responses.xlsx",
+      "summary": "research/synthetic/survey/survey_summary.md",
+      "used_for": "testing research/analyze_survey.py only; no figure from it appears as evidence in the deck",
+      "contradictory_responses": 13
+    }
   },
   "interviews": {
     "n": 0,
