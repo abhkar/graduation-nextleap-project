@@ -99,17 +99,24 @@ pres.addSection({ title: "Discovery" });
 {
   const sv = F.survey, iv = F.interviews;
   const s = slide("What we know so far, and what still needs real customers", "Discovery");
-  const status = `Survey: ${sv.n ? sv.n + " responses" : "still collecting (too few to report)"}   ·   Interviews: ${iv.n}   ·   Review engine: ${F.engine.ran ? "run" : "built, run pending"}   ·   Synthetic pre-test: ${F.tests.kind === "synthetic" ? F.tests.n + " AI personas" : "–"}`;
+  const sd = sv.synthetic_dry_run;
+  const status = `Real survey: ${sv.n ? sv.n + " responses" : "pending"}   ·   Interviews: ${iv.n}   ·   Review engine: ${F.engine.ran ? "run" : "built, run pending"}   ·   Synthetic: ${sd.n} survey rows, ${F.tests.n} AI personas`;
   T(s, status, { x: M, y: 1.4, w: W - 2 * M, h: 0.4, fontSize: 15, color: C.accent2, bold: true });
   const rows = [
-    ["H1  The next need recurs inside 90 days for some services only", "Typical gaps: salon ~4 wks, bathroom ~6 wks, pest ~3 mo; AC and deep clean are seasonal. Same-service reminders made sense to every persona.", "Supported (desk + synthetic)"],
-    ["H2  First-timers aren't prompted when the need comes back", "Decomposition step 2. Public reviews under-count it: people who forget rarely post.", "To validate: survey, interviews"],
-    ["H3  Customers don't know what else their home needs", "Synthetic T4 only 2/6: suggestions work only when the reason is shown.", "Weak: to validate"],
-    ["H4  Lapsed customers need a plan that starts today", "Synthetic persona P2 got an overdue plan; fixed in v2.", "Design fix; to validate"]];
+    ["H1  Next need recurs inside 90 days for some services only", "Salon ~4 wks, bathroom ~6 wks, pest ~3 mo; AC and deep clean seasonal.", "Supported (desk)"],
+    ["H2  First-timers aren't prompted when the need returns", "Synthetic survey: only 3 of 26 non-returners cite forgetting.", "Open: real survey decides"],
+    ["H3  Customers don't know what else their home needs", "Synthetic T4 only 2/6: works only when the reason is shown.", "Weak"],
+    ["H4  Lapsed customers need a plan that starts today", "Synthetic persona P2 got an overdue plan; fixed in v2.", "Design fix"]];
   const head = [["Hypothesis", "Evidence so far", "Status"].map(t => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk1 } } }))];
   s.addTable(head.concat(rows.map(r => r.map((t, j) => ({ text: t, options: { bold: j === 0, color: j === 2 ? HEX.accent1 : HEX.dk1 } })))),
-    { x: M, y: 1.95, w: W - 2 * M, colW: [4.2, 5.5, 2.43], fontSize: 14, fontFace: "Calibri", border: { type: "solid", pt: 1, color: "B9DBE6" }, fill: { color: "FFFFFF" }, valign: "middle", rowH: [0.45, 1.0, 1.0, 1.0, 1.0] });
-  src(s, "Synthetic = Claude-simulated personas on the real MVP; directional only, not customer evidence. Details: research/synthetic/pretest_results.md");
+    { x: M, y: 1.95, w: 7.7, colW: [3.0, 3.0, 1.7], fontSize: 14, fontFace: "Calibri", border: { type: "solid", pt: 1, color: "B9DBE6" }, fill: { color: "FFFFFF" }, valign: "middle", rowH: [0.45, 1.05, 1.05, 1.05, 1.05] });
+  s.addChart(pres.charts.BAR, [{ name: "Non-returners", labels: ["Inconvenient booking", "No suitable service", "Used local provider", "No further need", "Forgot UC", "Prefer familiar pro"], values: sd.non_returner_reasons.map(r => r[1]) }],
+    { x: 8.6, y: 1.95, w: 4.2, h: 3.7, barDir: "bar", chartColors: [HEX.accent1], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontFace: "+mn-lt", dataLabelColor: HEX.dk1,
+      catAxisLabelFontSize: 14, catAxisLabelFontFace: "+mn-lt", catAxisLabelColor: HEX.dk1, valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, catAxisOrientation: "maxMin", showLegend: false,
+      showTitle: true, title: "Why 26 synthetic non-returners didn't rebook", titleFontSize: 14, titleFontFace: "+mn-lt", titleColor: HEX.dk1 });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.6, y: 5.75, w: 4.2, h: 0.85, fill: { color: "FFD84D" }, line: { color: "FFD84D" }, rectRadius: 0.08 });
+  T(s, "SYNTHETIC: 50 generated rows, not real customers", { x: 8.7, y: 5.75, w: 4.0, h: 0.85, fontSize: 14, bold: true, align: "center", valign: "middle", color: "000000" });
+  src(s, "Synthetic = generated or Claude-simulated; directional only (13 of 50 survey rows contradict themselves). Real survey and interviews pending. Details: research/synthetic/");
 }
 
 // 5 ─ Problem & segment
