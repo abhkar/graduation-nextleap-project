@@ -3,15 +3,23 @@
 **Who:** has booked an at-home service (UC or similar) at least once. Aim for a mix: 2 one-time or lapsed customers and 1–2 repeat customers.
 **Before the call:** open the MVP link on your screen and share your screen, so they direct and you click (moderated test). Use a code (T1, T2…), never their name. Ask: "Can I take notes? No names or numbers will be stored."
 
-## Part A – Interview (10 min). Ask about the past, not hypotheticals.
+## Part A – Interview (10–12 min). Ask about real past events, not hypotheticals.
 
-1. "Tell me about the first time you booked an at-home service. What was it, and what made you book it then?"
-2. "How did it go?" (Probe: anything that surprised you, good or bad?)
-3. "When did you next need something done at home? What did you do?"
-   - If they **didn't rebook**: "What happened instead? Did you think of the app at that moment?" (Listen for: forgot, local person, one-off need, didn't know they offered it, trust, bad first experience.)
-   - If they **rebooked**: "What made you come back? How did you remember?"
-4. "Is there anything at home you *should* get done but keep postponing?" (Note what and why.)
-5. "How do you usually keep track of things like AC service or pest control?" (Listen for: calendar, memory, the society/maid, nothing.)
+| Area | Question | Listen for |
+|---|---|---|
+| Background | "Tell me about your household and how you manage home services." | Who decides; planned vs reactive |
+| Discovery | "How did you decide to book Urban Company initially?" | Trigger event, channel |
+| Experience | "Walk me through what happened after the professional completed the service." | The 'void' after the job |
+| Expectations | "What did you expect Urban Company to do after the booking?" | Nothing / reminders / history |
+| Subsequent needs | "What other household services did you need afterwards?" | List every need, with timing |
+| Alternatives | "How did you arrange those services?" | Local person, society group, DIY, postponed |
+| Decision-making | "Why did you choose that particular provider?" | Proximity, familiarity, speed, price |
+| Barriers | "Was there any reason you didn't consider Urban Company?" | Forgot, didn't know UC offered it, one-occasion app |
+| Behaviour | "How do you usually plan or remember household maintenance?" | Calendar, list, memory, nothing |
+| Opportunity | "What would have made managing these services easier?" | Their words, not your solution |
+
+If they list complaints, steer back to "and then what did you do?". Do not show the MVP until Part B.
+After the call note: code (R1…), segment (repeat / non-repeat within 90 days), first category, total bookings (self-reported), city.
 
 ## Part B – MVP test (10 min). Give a task, then stay quiet and watch.
 
