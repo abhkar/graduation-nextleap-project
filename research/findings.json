@@ -1,0 +1,19 @@
+{
+  "_note": "Single source of truth for the deck. Only real, sourced data goes here. null = not collected yet (the deck then says so instead of inventing it). No names, phone numbers or addresses.",
+  "public": [
+    {"fact": "83% of FY26 net transaction value came from retained users (72% in FY22)", "source": "UC Q4 FY26 shareholder letter / annual report FY26", "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Shareholders'_Letter_and_Results_Q4_FY26.pdf"},
+    {"fact": "8.4M annual transacting users in FY26, +24% YoY", "source": "UC Q4 FY26 shareholder letter + earnings call", "url": "https://uc-investor-reports.s3.amazonaws.com/Urban_Company_Earnings_Call_Transcript_Q4_FY26.pdf"},
+    {"fact": "~75% of the earliest cohort returned within two years for replacement and renewal purchases", "source": "UC Q4 FY26 earnings call (management commentary)", "url": "https://uc-investor-reports.s3.amazonaws.com/Urban_Company_Earnings_Call_Transcript_Q4_FY26.pdf"}
+  ],
+  "engine": {
+    "ran": false,
+    "n_items": null,
+    "sources": null,
+    "top_barriers": [],
+    "golden": {"n": null, "agreement_ai": null, "kappa_ai": null, "agreement_rules": null},
+    "ai_corrections": []
+  },
+  "survey": {"n": null, "rebooked_within_90d": null, "did_not_rebook": null, "top_reasons": [], "quotes": []},
+  "interviews": {"n": 0, "segments": [], "insights": [], "quotes": []},
+  "tests": {"n": 0, "task_success": {"T1": null, "T2": null, "T3": null, "T4": null}, "avg_intent": null, "avg_minutes": null, "what_worked": [], "what_broke": [], "changes_made": []}
+}

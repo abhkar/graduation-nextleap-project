@@ -6,3 +6,4 @@ __pycache__/
 # keep raw interview notes / PII out of the repo
 research/raw/
 .venv/
+node_modules/

@@ -1,0 +1,47 @@
+# AI Evidence Log – NL_UrbanCompany
+
+How AI was used at each step, what it was checked against, and where its output was rejected or corrected. Sections marked **[to fill]** are completed from real data in `research/findings.json` and `research/discovery/`.
+
+## 1. Sources used
+
+| Source | What it gave | How it was used | Link |
+|---|---|---|---|
+| UC Q4 FY26 shareholder letter | 83% of FY26 NTV from retained users (72% in FY22); 8.4M annual transacting users | Metric context (slide 2) | [PDF](https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Shareholders'_Letter_and_Results_Q4_FY26.pdf) |
+| UC Q4 FY26 earnings call transcript | +24% users YoY; ~75% of the earliest cohort returned within two years | Metric context (slide 2) | [PDF](https://uc-investor-reports.s3.amazonaws.com/Urban_Company_Earnings_Call_Transcript_Q4_FY26.pdf) |
+| UC annual report FY26 | Same 83% figure, described as repeat users | Cross-check of the letter | [PDF](https://nsearchives.nseindia.com/annual_reports/AR_29354_URBANCO_2025_2026_A_11537015_05062026193647.pdf) |
+| Google Play, App Store, Reddit, Trustpilot | Public reviews and posts | AI discovery engine (`discovery/`) | **[to fill: counts per source after the run]** |
+| Survey (Google Form) | Screener + reasons for rebooking or not | Primary research | **[to fill: n]** |
+| Interviews + moderated MVP tests | Past behaviour; task success on the MVP | Problem validation, MVP testing | **[to fill: n]** |
+
+## 2. Where AI was used
+
+| Step | AI role | Human check |
+|---|---|---|
+| Discovery engine | Claude tags each public review using one codebook: primary barrier, rebook signal, category, evidence quote. Output is constrained to a JSON schema. | Blind golden set of 20 items labelled by hand; agreement and Cohen's kappa compared with a keyword baseline |
+| Bias correction | None (deterministic statistics): star re-weighting, source balancing, bootstrap CIs | Method reviewed; raw vs corrected shares shown side by side |
+| Desk research | Web search summarised UC's public filings | Each number traced to the filing; conflicts noted (see §4) |
+| MVP | Claude generates the personalised 90-day plan inside the product | Fixed service catalogue, day limits, no prices or offers; rule-based fallback; reviewed in moderated tests |
+| Deck and log drafting | AI drafted structure and text | Every number links to `findings.json` or a cited source; no findings written without data |
+
+## 3. Golden set (AI vs human)
+
+Workflow: `python -m discovery golden` → hand-label `research/discovery/golden_set.csv` without seeing AI labels → `python -m discovery agree`.
+
+| Measure | Value |
+|---|---|
+| Items labelled | **[to fill]** |
+| Primary-theme agreement, Claude vs human | **[to fill]** |
+| Cohen's kappa, Claude vs human | **[to fill]** |
+| Primary-theme agreement, keyword baseline vs human | **[to fill]** |
+| Rebook-signal agreement, Claude vs human | **[to fill]** |
+
+## 4. Cases where AI output was rejected or corrected
+
+1. **Conflicting user counts in AI-summarised filings.** The search summary of UC's letters showed two different FY25/FY26 user counts (6,538k/7,615k in some tables vs 6,788k/8,429k in the consolidated table). *Decision:* used only the consolidated figure (8.4M), and cited the letter rather than the summary.
+2. **Unsupported claim about why people switch to local salons.** A web search for Reddit evidence on switching to local beauticians returned no relevant threads; the only nearby result was a Blind post and UC's own price pages. *Decision:* rejected. No claim about "local is cheaper" appears in the deck unless it shows up in our own engine, survey or interview data.
+3. **Report design mixed positive drivers into the barrier shares.** The first version of the engine's report ranked "repeat / habit driver" alongside reasons customers don't return, which inflates the denominator. *Decision:* corrected. Barriers and positive drivers are now reported separately (`discovery/bias.py`, `BARRIERS_ONLY`).
+4. **[to fill from `golden_disagreements.md`]** Golden-set items where the human label overruled Claude, with the reason.
+
+## 5. Privacy
+
+No names, phone numbers or addresses are stored. Review authors are salted hashes, and phone numbers and emails in review text are redacted. Raw data stays in `research/raw/` (gitignored). The MVP test log stores only a tester code.
