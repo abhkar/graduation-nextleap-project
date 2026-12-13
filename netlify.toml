@@ -1,0 +1,9 @@
+# Root config so the site deploys even if Netlify's Base directory is left empty.
+# (If Base directory is set to netlify-site in the UI, netlify-site/netlify.toml is used instead.)
+[build]
+  base = "netlify-site"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
